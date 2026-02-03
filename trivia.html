@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TNFLAB Trivia ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background: linear-gradient(135deg, #ffecd2, #fcb69f);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #4a1c2f;
+      text-align: center;
+    }
+    .container {
+      max-width: 650px;
+    }
+    h2 {
+      font-size: 22px;
+      color: #e63946;
+      margin-bottom: 5px;
+      letter-spacing: 2px;
+    }
+    h1 {
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 12px 22px;
+      font-size: 16px;
+      margin: 6px;
+      border: none;
+      border-radius: 22px;
+      background: #e63946;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #c62828;
+    }
+    #nextBtn {
+      display: none;
+      margin-top: 25px;
+      background: #2a9d8f;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>TNFLAB</h2>
+    <h1>Trivia Time ❤️</h1>
+    <p>Let’s see how well you know *us*</p>
+
+    <div id="questionBox">
+      <p id="questionText"></p>
+      <div id="options"></div>
+    </div>
+
+    <button id="nextBtn" onclick="goToProposal()">Next ❤️</button>
+  </div>
+
+  <script>
+    let currentQuestion = 0;
+
+    const questions = [
+      {
+        text: "What’s her favorite snack I always steal?",
+        options: ["Chocolate 🍫", "Chips 🍟", "Neelu's Pen ✏️"],
+        correct: 2
+      },
+      {
+        text: "Which movie did we first watch together?",
+        options: ["Ladies vs Ricky Behel", "Player", "Vicky Donor"],
+        correct: 0
+      },
+      {
+        text: "Which one of us is more hopelessly in love? ❤️",
+        options: ["You", "Me"],
+        special: true
+      }
+    ];
+
+    const questionText = document.getElementById("questionText");
+    const optionsDiv = document.getElementById("options");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function loadQuestion() {
+      const q = questions[currentQuestion];
+      questionText.innerText = q.text;
+      optionsDiv.innerHTML = "";
+
+      q.options.forEach((option, index) => {
+        const btn = document.createElement("button");
+        btn.innerText = option;
+
+        btn.onclick = () => handleAnswer(index);
+        optionsDiv.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(selectedIndex) {
+      const q = questions[currentQuestion];
+
+      // Special trick question
+      if (q.special) {
+        if (selectedIndex === 0) {
+          alert("Try again 😄");
+        } else {
+          alert("This is hard to say ❤️");
+          endTrivia();
+        }
+        return;
+      }
+
+      if (selectedIndex === q.correct) {
+        alert("Correct! 🎉");
+      } else {
+        alert("Hmm… interesting choice 😄");
+      }
+
+      currentQuestion++;
+      loadQuestion();
+    }
+
+    function endTrivia() {
+      document.getElementById("questionBox").style.display = "none";
+      nextBtn.style.display = "inline-block";
+    }
+
+    function goToProposal() {
+      window.location.href = "proposal.html";
+    }
+
+    loadQuestion();
+  </script>
+
+</body>
+</html>
+<button onclick="goToProposal()">Next 💖</button>

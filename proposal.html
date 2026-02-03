@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Will You Be My Valentine? ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #4a1c2f;
+      text-align: center;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 600px;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 40px;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 18px;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    .buttons {
+      position: relative;
+      height: 140px;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 25px;
+      background: #e63946;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    /* YES pulse */
+    #yesBtn {
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+      100% { transform: scale(1); }
+    }
+
+    /* NO button */
+    #noBtn {
+      position: absolute;
+      left: 55%;
+      top: 50%;
+    }
+
+    #hint {
+      margin-top: 15px;
+      font-size: 16px;
+      display: none;
+      color: #6b1f3a;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Will You Be My Valentine? ❤️</h1>
+    <p>
+      We’ve been married for 3 wonderful years, and somehow you still manage
+      to surprise me every single day. I choose you, always.
+    </p>
+
+    <div class="buttons" id="buttonArea">
+      <button id="yesBtn">YES 💕</button>
+      <button id="noBtn">NO 😢</button>
+    </div>
+
+    <div id="hint">Nice try 😄</div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const area = document.getElementById("buttonArea");
+    const hint = document.getElementById("hint");
+
+    let attempts = 0;
+    let offsetX = 0;
+    let offsetY = 0;
+    let scale = 1;
+
+    noBtn.addEventListener("mouseenter", (e) => {
+      attempts++;
+
+      const areaRect = area.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const mouseX = e.clientX;
+      const mouseY = e.clientY;
+
+      // Move opposite to mouse direction
+      offsetX += mouseX < btnRect.left ? 30 : -30;
+      offsetY += mouseY < btnRect.top ? 20 : -20;
+
+      // Clamp inside container
+      const maxX = areaRect.width - btnRect.width;
+      const maxY = areaRect.height - btnRect.height;
+
+      offsetX = Math.max(0, Math.min(offsetX, maxX));
+      offsetY = Math.max(0, Math.min(offsetY, maxY));
+
+      noBtn.style.left = offsetX + "px";
+      noBtn.style.top = offsetY + "px";
+
+      // Shrink slightly
+      scale -= 0.07;
+      noBtn.style.transform = `scale(${scale})`;
+
+      if (attempts >= 2) {
+        hint.style.display = "block";
+      }
+    });
+
+    document.getElementById("yesBtn").addEventListener("click", () => {
+      document.body.innerHTML = `
+        <div style="text-align:center; margin-top:100px;">
+          <h1>❤️ YAY ❤️</h1>
+          <p>
+            I knew it.<br>
+            Happy Valentine’s Day, Neel.<br>
+            I love you endlessly 💕
+          </p>
+        </div>
+      `;
+    });
+  </script>
+
+</body>
+</html>
+<button onclick="window.location.href='index.html'">
+  Relive the magic ✨
+</button>
